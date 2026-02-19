@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="shaders/DeepViolet.vert">src/shaders/DeepViolet.vert</file>
+        <file alias="shaders/DeepViolet.frag">src/shaders/DeepViolet.frag</file>
+        <file alias="demo.qml">src/demo.qml</file>
+    </qresource>
+</RCC>

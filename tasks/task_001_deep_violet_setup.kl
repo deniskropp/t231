@@ -1,0 +1,72 @@
+///TASK: Deep Violet Desktop Engine Setup
+///ID: 001
+///TYPE: KickLang
+///STATUS: New
+///AUTHOR: Handoff
+///RECIPIENT: Orchestrator
+
+⫻cmd/mode:Execution
+⫻data/obj: "Restore and Build Deep Violet Desktop Engine"
+
+⫻data/context:
+  source_manifest: "Deep Violet Desktop Engine.md"
+  kpackage_structure: "Plasma/Wallpaper"
+  plugin_id: "org.kde.deepviolet.wallpaper"
+
+⫻data/steps:
+  1. Extract project metadata to `metadata.json`
+  2. creating directory structure:
+     - contents/ui/
+     - src/shaders/
+  3. Extract QML files:
+     - `contents/ui/main.qml`
+     - `contents/ui/config.qml`
+  4. Extract C++ sources:
+     - `src/deep_violet_renderer.h`
+     - `src/AudioAnalyzer.h`
+     - `src/AudioStream.h`
+     - `src/deep_violet_renderer.cpp` (Implied, need to check if provided or if header-only/missing)
+     - `src/AudioAnalyzer.cpp` (Implied)
+     - `src/AudioStream.cpp` (Implied)
+     - `src/main.cpp` (Implied)
+  5. Extract GLSL Shaders:
+     - `src/shaders/DeepViolet.vert`
+     - `src/shaders/DeepViolet.frag`
+  6. Extract Build System:
+     - `CMakeLists.txt`
+  7. Build and Install
+
+⫻data/notes:
+  - The manifest lists `src/main.cpp`, `src/deep_violet_renderer.cpp`, `src/AudioAnalyzer.cpp`, `src/AudioStream.cpp` in `add_library` but the markdown only provided headers for some of these.
+  - !! MISSING IMPLEMENTATION FILES DETECTED IN MANIFEST REVIEW !!
+  - `src/deep_violet_renderer.cpp`
+  - `src/AudioAnalyzer.cpp`
+  - `src/AudioStream.cpp`
+  - `src/main.cpp`
+  - ACTION: Check if these are inline in headers or if the manifest is incomplete.
+  - RE-SCANNING INPUT: The input says "This manifest includes every file...". Let's re-read carefully.
+  - The input provided:
+    - metadata.json
+    - contents/ui/main.qml
+    - contents/ui/config.qml
+    - src/deep_violet_renderer.h
+    - src/AudioAnalyzer.h
+    - src/AudioStream.h
+    - src/shaders/DeepViolet.vert
+    - src/shaders/DeepViolet.frag
+    - CMakeLists.txt
+  - The CMakeLists.txt references .cpp files that are NOT in the provided text.
+  - `src/main.cpp`
+  - `src/deep_violet_renderer.cpp`
+  - `src/AudioAnalyzer.cpp`
+  - `src/AudioStream.cpp`
+  - *CRITICAL*: The handoff is missing the .cpp implementation files despite claiming completeness.
+  - *HYPOTHESIS*: Only headers were provided, or the user pasted a partial set.
+  - *DECISION*: Create the task to scaffold what is present, and flag the missing files as a blocking issue for build.
+
+⫻flow/execution:
+  1. ⫻cmd/exec:Scaffold Directory Structure
+  2. ⫻cmd/exec:Write Metadata & QML
+  3. ⫻cmd/exec:Write Headers & Shaders
+  4. ⫻cmd/exec:Write CMakeLists
+  5. ⫻cmd/broadcast:{event:"MissingFiles", details:["src/main.cpp", "src/deep_violet_renderer.cpp", "src/AudioAnalyzer.cpp", "src/AudioStream.cpp"]}

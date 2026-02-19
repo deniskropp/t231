@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [ { "Name": "Evios" } ],
+        "Id": "org.kde.deepviolet.wallpaper",
+        "Name": "Deep Violet Cyber Tunnel",
+        "Description": "Audio-reactive 140BPM GLES 3.x Visualizer",
+        "Category": "System",
+        "Icon": "preferences-desktop-wallpaper",
+        "ServiceTypes": [ "Plasma/Wallpaper" ]
+    }
+}
